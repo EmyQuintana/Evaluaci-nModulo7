@@ -1,0 +1,45 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h2>Productos</h2>
+    <div>
+        <a href="{% url 'productos_caros' %}" class="btn btn-secondary">Ver VIP (>500)</a>
+        <a href="{% url 'crear_producto' %}" class="btn btn-primary">Crear Nuevo</a>
+    </div>
+</div>
+
+<form method="get" style="margin-bottom: 2rem; display: flex; gap: 10px;">
+    <input type="text" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Buscar...">
+    <button type="submit" class="btn btn-primary">Buscar</button>
+</form>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for prod in productos %}
+            <tr>
+                <td><strong>{{ prod.nombre }}</strong></td>
+                <td>{{ prod.descripcion|truncatechars:50 }}</td> <!-- Muestra solo 50 caracteres -->
+                <td style="color: #059669; font-weight: bold;">${{ prod.precio }}</td>
+                <td>
+                    <a href="{% url 'detalle_producto' prod.id %}" class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">Ver</a>
+                    <a href="{% url 'editar_producto' prod.id %}" class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">Editar</a>
+                    <a href="{% url 'eliminar_producto' prod.id %}" class="btn btn-danger" style="padding: 5px 10px; font-size: 0.8rem;">Eliminar</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">No hay productos registrados.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

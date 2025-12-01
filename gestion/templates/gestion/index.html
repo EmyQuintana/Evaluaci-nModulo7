@@ -1,10 +1,34 @@
 {% extends 'gestion/base.html' %}
 {% block content %}
-<div class="p-5 mb-4 bg-light rounded-3 text-center">
-    <div class="container-fluid py-5">
-        <h1 class="display-5 fw-bold">Bienvenido al Sistema</h1>
-        <p class="col-md-8 fs-4 mx-auto">Esta es la página de bienvenida de la aplicación de gestión de productos.</p>
-        <a href="{% url 'lista_productos' %}" class="btn btn-primary btn-lg">Ir a Productos</a>
+<div class="p-5 mb-4 bg-light rounded-3"> <h1 class="text-3xl font-bold mb-4">Panel de Control</h1>
+    
+    <div class="grid grid-cols-2 gap-4 mb-8">
+        <div class="bg-white p-4 rounded shadow border border-slate-200">
+            <h3 class="text-lg font-bold text-slate-600">Total Productos</h3>
+            <p class="text-4xl font-bold text-indigo-600">{{ total_productos }}</p>
+        </div>
+        <div class="bg-white p-4 rounded shadow border border-slate-200">
+            <h3 class="text-lg font-bold text-slate-600">Productos en Stock (Exclude 0)</h3>
+            <p class="text-4xl font-bold text-emerald-600">{{ productos_con_stock }}</p>
+        </div>
+    </div>
+
+    <h3 class="text-xl font-bold mb-4">Productos por Categoría (Annotate)</h3>
+    <ul class="space-y-2">
+        {% for cat in categorias_stats %}
+        <li class="flex justify-between items-center bg-white p-3 rounded border border-slate-200">
+            <span>{{ cat.nombre }}</span>
+            <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm font-bold">
+                {{ cat.num_productos }} prods
+            </span>
+        </li>
+        {% empty %}
+        <li>No hay datos.</li>
+        {% endfor %}
+    </ul>
+    
+    <div class="mt-8 text-center">
+        <a href="{% url 'lista_productos' %}" class="btn btn-primary">Ir al Inventario</a>
     </div>
 </div>
 {% endblock %}

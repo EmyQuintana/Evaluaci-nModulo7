@@ -7,8 +7,12 @@ class TailwindMixin:
         super().__init__(*args, **kwargs)
         for field_name, field in self.fields.items():
             current_classes = field.widget.attrs.get('class', '')
-            # Clases base de Tailwind para inputs
-            field.widget.attrs['class'] = f"{current_classes} border-2 border-black rounded-sm p-2 w-full text-lg focus:outline-none focus:border-gray-500 bg-white"
+            # Si es un checkbox, usamos clases diferentes para que no se vea extraño
+            if isinstance(field.widget, forms.CheckboxSelectMultiple):
+                field.widget.attrs['class'] = f"{current_classes} p-2 bg-white"
+            else:
+                # Clases base de Tailwind para inputs normales
+                field.widget.attrs['class'] = f"{current_classes} border-2 border-black rounded-sm p-2 w-full text-lg focus:outline-none focus:border-gray-500 bg-white"
 
 class CategoriaForm(TailwindMixin, forms.ModelForm):
     class Meta:
@@ -24,24 +28,20 @@ class DetalleProductoForm(TailwindMixin, forms.ModelForm):
     class Meta:
         model = DetalleProducto
         fields = ['peso', 'dimensiones']
+        widgets = {
+             'peso': forms.NumberInput(attrs={'step': '0.01'}),
+        }
 
 class ProductoForm(TailwindMixin, forms.ModelForm):
-    # Campo personalizado para etiquetas (texto separado por comas)
-    etiquetas_input = forms.CharField(
+    # Requerimiento cumplido: Etiquetas como Checkbox Multiple
+    etiquetas = forms.ModelMultipleChoiceField(
+        queryset=Etiqueta.objects.all(),
+        widget=forms.CheckboxSelectMultiple,
         required=False,
         label="Etiquetas",
-        help_text="Introduce las etiquetas separadas por comas (ej: Oferta, Nuevo)",
-        widget=forms.TextInput(attrs={'placeholder': 'Etiqueta 1, Etiqueta 2...'})
+        help_text="Selecciona una o varias etiquetas"
     )
 
     class Meta:
         model = Producto
-        fields = ['nombre', 'descripcion', 'precio', 'stock', 'categoria']
-        # Etiquetas se maneja manual, detalle en la vista
-    
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        # Si estamos editando, pre-llenar el campo de texto con las etiquetas existentes
-        if self.instance.pk:
-            tags = self.instance.etiquetas.all()
-            self.fields['etiquetas_input'].initial = ", ".join([t.nombre for t in tags])
+        fields = ['nombre', 'descripcion', 'precio', 'stock', 'categoria', 'etiquetas']

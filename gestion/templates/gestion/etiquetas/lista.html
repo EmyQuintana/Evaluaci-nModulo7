@@ -1,0 +1,32 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h2>Etiquetas</h2>
+    <a href="{% url 'crear_etiqueta' %}" class="btn btn-primary">Nueva Etiqueta</a>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre de la Etiqueta</th>
+                <th style="width: 200px; text-align: center;">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tag in etiquetas %}
+            <tr>
+                <td><span style="background: #e0e7ff; color: #4338ca; padding: 4px 12px; border-radius: 999px; font-size: 0.9rem;">#{{ tag.nombre }}</span></td>
+                <td style="text-align: center;">
+                    <a href="{% url 'editar_etiqueta' tag.id %}" class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;">Editar</a>
+                    <a href="{% url 'eliminar_etiqueta' tag.id %}" class="btn btn-danger" style="padding: 5px 10px; font-size: 0.8rem;">Eliminar</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="2" style="text-align: center; color: #6b7280;">No hay etiquetas registradas.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

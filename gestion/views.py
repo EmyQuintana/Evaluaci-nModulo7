@@ -5,10 +5,28 @@ from django.db.models import Q
 from django.http import HttpResponseRedirect
 from .models import Producto, Categoria, Etiqueta, DetalleProducto
 from .forms import ProductoForm, DetalleProductoForm, CategoriaForm, EtiquetaForm
+from django.db.models import Count, Avg
+from .models import Producto, Categoria
 
 # --- Página de Inicio ---
+
 def index(request):
-    return render(request, 'gestion/index.html')
+    # 1. Uso de filter() y count(): Total de productos
+    total_productos = Producto.objects.count()
+
+    # 2. Uso de exclude(): Productos que NO tienen stock 0 (es decir, tienen stock)
+    productos_con_stock = Producto.objects.exclude(stock=0).count()
+
+    # 3. Uso de Annotate(): Contar cuántos productos hay por categoría
+    # Esto agrega un campo virtual 'num_productos' a cada objeto categoría
+    categorias_stats = Categoria.objects.annotate(num_productos=Count('productos'))
+
+    context = {
+        'total_productos': total_productos,
+        'productos_con_stock': productos_con_stock,
+        'categorias_stats': categorias_stats,
+    }
+    return render(request, 'gestion/index.html', context)
 
 # --- Gestión de Productos (CBV Complejas) ---
 
@@ -170,8 +188,6 @@ class EtiquetaDeleteView(DeleteView):
     success_url = reverse_lazy('lista_etiquetas')
     pk_url_kwarg = 'id'
 
-# --- SQL Personalizado ---
 def productos_caros(request):
-    # Consulta cruda para cumplir requerimiento
-    productos = Producto.objects.raw('SELECT * FROM gestion_producto WHERE precio > 500')
+    productos = Producto.objects.filter(precio__gt=500)
     return render(request, 'gestion/productos/productos_caros.html', {'productos': productos})
