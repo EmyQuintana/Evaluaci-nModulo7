@@ -31,7 +31,7 @@ Este proyecto es una aplicación web desarrollada con **Django** para la gestió
 ![Index](screenshot/inicio.jpg)
 
 ### Panel de administración Django
-![Admin Django](screenshot/captura admin.jpg)
+![Admin Django](screenshot/admin.jpg)
 
 ### Formulario de Registro/Login
 ![Login y Registro](screenshot/crear.jpg)
