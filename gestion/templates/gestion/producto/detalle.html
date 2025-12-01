@@ -1,0 +1,60 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<div class="relative">
+    <a href="{% url 'lista_productos' %}" class="absolute top-0 right-0 px-4 py-2 border border-slate-300 bg-white hover:bg-slate-50 rounded-lg text-slate-600 transition">← Volver</a>
+    
+    <div class="mb-8">
+        <h1 class="text-4xl font-bold text-slate-900 mb-2">{{ producto.nombre }}</h1>
+        <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm font-semibold">{{ producto.categoria.nombre }}</span>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 text-lg">
+        <div class="space-y-6">
+            <div class="bg-emerald-50 p-6 rounded-xl border border-emerald-100">
+                <p class="text-sm uppercase text-emerald-600 font-bold tracking-wider mb-1">Precio</p>
+                <p class="text-4xl font-bold text-emerald-700">${{ producto.precio }}</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <p class="text-sm uppercase text-slate-400 font-bold tracking-wider mb-2">Descripción</p>
+                <p class="text-slate-700 leading-relaxed">{{ producto.descripcion }}</p>
+            </div>
+            
+             <p class="text-slate-600">Stock disponible: <span class="font-bold text-slate-900">{{ producto.stock }} unidades</span></p>
+        </div>
+        
+        <div class="space-y-6">
+            <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                <h3 class="font-bold text-slate-800 mb-4 flex items-center">
+                    <span class="w-2 h-2 bg-indigo-500 rounded-full mr-2"></span>Detalles Técnicos
+                </h3>
+                {% if producto.detalle %}
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <p class="text-sm text-slate-500">Peso</p>
+                            <p class="font-semibold">{{ producto.detalle.peso }} kg</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-500">Dimensiones</p>
+                            <p class="font-semibold">{{ producto.detalle.dimensiones }}</p>
+                        </div>
+                    </div>
+                {% else %}
+                    <p class="italic text-slate-400">No especificados.</p>
+                {% endif %}
+            </div>
+
+            <div>
+                <h3 class="font-bold text-slate-800 mb-3">Etiquetas</h3>
+                <div class="flex flex-wrap gap-2">
+                    {% for tag in producto.etiquetas.all %}
+                        <span class="px-3 py-1 bg-slate-200 text-slate-700 rounded-lg text-sm font-medium hover:bg-slate-300 transition cursor-default">#{{ tag.nombre }}</span>
+                    {% empty %}
+                        <span class="text-slate-400 text-sm">Sin etiquetas</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

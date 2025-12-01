@@ -1,0 +1,12 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<div class="alert alert-danger">
+    <h3>¿Estás seguro?</h3>
+    <p>Estás a punto de eliminar el producto: <strong>{{ producto.nombre }}</strong></p>
+    <form method="post">
+        {% csrf_token %}
+        <a href="{% url 'lista_productos' %}" class="btn btn-secondary">Cancelar</a>
+        <button type="submit" class="btn btn-danger">Eliminar</button>
+    </form>
+</div>
+{% endblock %}

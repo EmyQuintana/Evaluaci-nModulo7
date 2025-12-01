@@ -1,0 +1,18 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<div class="flex justify-between items-center mb-8">
+    <h2 class="text-3xl font-bold text-slate-800">Categorías</h2>
+    <a href="{% url 'crear_categoria' %}" class="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-bold shadow-md transition">Nueva Categoría</a>
+</div>
+<ul class="grid grid-cols-1 gap-4">
+    {% for cat in categorias %}
+    <li class="border border-slate-200 p-5 flex justify-between items-center bg-white hover:shadow-lg transition rounded-xl">
+        <span class="font-bold text-lg text-slate-700">{{ cat.nombre }}</span>
+        <div class="space-x-2 text-sm">
+            <a href="{% url 'editar_categoria' cat.id %}" class="px-3 py-1 border border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100 rounded transition">Editar</a>
+            <a href="{% url 'eliminar_categoria' cat.id %}" class="px-3 py-1 border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 rounded transition">Eliminar</a>
+        </div>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<h2 class="text-3xl font-bold mb-6 text-indigo-900">Productos VIP (> $500)</h2>
+<p class="mb-6 text-slate-500">Generado mediante SQL directo (<code>RAW query</code>).</p>
+<ul class="space-y-3">
+    {% for p in productos %}
+    <li class="border border-indigo-100 p-4 flex justify-between items-center bg-indigo-50 rounded-lg shadow-sm">
+        <span class="text-lg font-medium text-indigo-900">{{ p.nombre }}</span>
+        <span class="font-bold text-emerald-600 text-xl">${{ p.precio }}</span>
+    </li>
+    {% empty %}
+    <li class="text-slate-500 italic">No se encontraron productos de alto valor.</li>
+    {% endfor %}
+</ul>
+<div class="mt-8">
+    <a href="{% url 'lista_productos' %}" class="px-6 py-2 border border-slate-300 bg-white hover:bg-slate-50 rounded-lg text-slate-600 transition">← Volver</a>
+</div>
+{% endblock %}
